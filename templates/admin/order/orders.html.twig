@@ -1,0 +1,72 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Orders{% endblock %}
+
+{% block body %}
+    <h1 class="text-3xl font-semibold mb-6 text-gray-800">All Orders</h1>
+
+    <form action="{{ path('app_admin_orders_update') }}" method="post">
+
+        <div class="overflow-x-auto rounded-lg shadow">
+            <table class="min-w-full text-sm text-left text-gray-700 bg-white border broder-gray-200">
+                <thead class="bg-gray-100 text-xs uppercase text-gray-600">
+                <tr>
+                    <th class="px-4 py-3">#</th>
+                    <th class="px-4 py-3">Reference</th>
+                    <th class="px-4 py-3">User</th>
+                    <th class="px-4 py-3">Date</th>
+                    <th class="px-4 py-3">Total</th>
+                    <th class="px-4 py-3 text-center">Pending</th>
+                    <th class="px-4 py-3 text-center">Processed</th>
+                    <th class="px-4 py-3 text-center">Shipped</th>
+                    <th class="px-4 py-3 text-center">Delivered</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for order in orders %}
+                    <tr class="border-t hover:bg-gray-50">
+                        <td class="px-4 py-3">{{ loop.index }}</td>
+                        <td class="px-4 py-3">
+                            {% if order.orderReference %}
+                                <a href="{{ path('app_admin_orders_details',{'ref':order.orderReference}) }}"
+                                   class="text-blue-600 hover:text-blue-800 underline">
+                                    {{ order.orderReference }}
+                                </a>
+                            {% else %}
+                                <span class="text-gray-400 italic">No Ref.</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-4 py-3">{{ order.userName }}</td>
+                        <td class="px-4 py-3">{{ order.orderDate|date('Y-m-d') }}</td>
+                        <td class="px-4 py-3">${{ order.total }}</td>
+                        <td class="px-4 py-3 text-center">
+                            <input type="checkbox" name="statuses[{{ order.id }}][pending]" value="{{ order.id }}"
+                                   class="form-check text-blue-500" {{ order.isPending ? 'checked':'' }}>
+                        </td>
+                        <td class="px-4 py-3 text-center">
+                            <input type="checkbox" name="statuses[{{ order.id }}][processed]" value="{{ order.id }}"
+                                   class="form-check text-green-500" {{ order.isProcessed ? 'checked':'' }} >
+                        </td>
+                        <td class="px-4 py-3 text-center">
+                            <input type="checkbox" name="statuses[{{ order.id }}][shipped]" value="{{ order.id }}"
+                                   class="form-check text-yellow-500" {{ order.isShipped ? 'checked':'' }} >
+                        </td>
+                        <td class="px-4 py-3 text-center">
+                            <input type="checkbox" name="statuses[{{ order.id }}][delivered]" value="{{ order.id }}"
+                                   class="form-check text-purple-500" {{ order.isDelivered ? 'checked':'' }} >
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-6 text-right">
+            <button type="submit"
+                    class="px-5 py-5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded shoadow">
+                Update Status
+            </button>
+        </div>
+    </form>
+{% endblock %}
+
+
