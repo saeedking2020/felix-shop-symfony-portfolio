@@ -4,25 +4,25 @@ namespace App\Service;
 
 
 use App\Repository\ProductRepository;
-use Symfony\Component\HttpFoundation\Session\SessionInterface;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 class CartService
 {
-    public function __construct(private readonly SessionInterface $session, private readonly ProductRepository $productRepository)
+    public function __construct(private readonly RequestStack $requests, private readonly ProductRepository $productRepository)
     {
 
     }
 
     public function add(int $id): void
     {
-        $cart = $this->session->get('cart', []);
+        $cart = $this->requests->getSession()->get('cart', []);
         $cart[$id] = ($cart[$id] ?? 0) + 1;
-        $this->session->set('cart', $cart);
+        $this->requests->getSession()->set('cart', $cart);
     }
 
     public function getDetailedItems(): array
     {
-        $items = $this->session->get('cart', []);
+        $items = $this->requests->getSession()->get('cart', []);
         $detailedItems = [];
         foreach ($items as $productId => $quantity) {
             $product = $this->productRepository->find($productId);
@@ -43,25 +43,25 @@ class CartService
 
     public function getCount(): int
     {
-        return array_sum($this->session->get('cart', []));
+        return array_sum($this->requests->getSession()->get('cart', []));
     }
 
     public function update(int $id, int $quantity): void
     {
-        $cart = $this->session->get('cart', []);
+        $cart = $this->requests->getSession()->get('cart', []);
 
         if ($quantity <= 0) {
             unset($cart[$id]);
         } else {
             $cart[$id] = $quantity;
         }
-        $this->session->set('cart', $cart);
+        $this->requests->getSession()->set('cart', $cart);
     }
 
     public function remove(int $id): void
     {
-        $cart = $this->session->get('cart', []);
+        $cart = $this->requests->getSession()->get('cart', []);
         unset($cart[$id]);
-        $this->session->set('cart', $cart);
+        $this->requests->getSession()->set('cart', $cart);
     }
 }

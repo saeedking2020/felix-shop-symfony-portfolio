@@ -15,7 +15,6 @@ use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Attribute\Route;
@@ -75,7 +74,6 @@ final class CartController extends AbstractController
     #[Route("/cart/checkout", name: 'cart_checkout', methods: ['GET', 'POST'])]
     public function checkout(
         CartService      $cartService,
-        SessionInterface $session,
         OrderRepository  $orderRepository,
         Request          $request): Response
     {
@@ -146,7 +144,7 @@ final class CartController extends AbstractController
     #[Route("stripe/success", name: 'stripe_success')]
     public function stripeSuccess(
         CartService           $cartService,
-        SessionInterface      $session,
+        Request               $request,
         OrderRepository       $orderRepository,
         CartHistoryRepository $cartHistoryRepository,
         Security              $security,
@@ -191,7 +189,7 @@ final class CartController extends AbstractController
         }
 
         $orderRepository->saveOrder($order);
-        $session->remove('cart');
+        $request->getSession()->remove('cart');
 
         $email = (new Email())->from('info@felix-shop.de')
         ->to($userEmail)

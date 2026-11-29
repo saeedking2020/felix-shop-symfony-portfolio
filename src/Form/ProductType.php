@@ -30,11 +30,11 @@ class ProductType extends AbstractType
                     ],
                     'label_attr' => ['class' => 'text-gray-700 font-semibold'],
                     'constraints' => [
-                        new File([
-                            'maxSize' => '2M',
-                            'mimeTypes' => ['image/jpeg','image/png', 'image/gif', 'image/webp'],
-                            'mimeTypesMessage' => 'Please upload a valid image (JPEG, PNG, GIF, WebP)',
-                        ])
+                        new File(
+                            maxSize: '2M',
+                            mimeTypes: ['image/jpeg','image/png', 'image/gif', 'image/webp'],
+                            mimeTypesMessage: 'Please upload a valid image (JPEG, PNG, GIF, WebP)',
+                        )
                     ]
                 ]
     )
