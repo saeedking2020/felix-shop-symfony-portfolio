@@ -1,0 +1,2 @@
+PHPUnit: 18 tests passed, 218 assertions.
+Includes unit and Symfony integration suites. PHP 8.4, SQLite in-memory test schema.

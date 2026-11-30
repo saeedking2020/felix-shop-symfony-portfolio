@@ -1,0 +1,5 @@
+services:
+    App\Service\UploaderHelper:
+        autowire: true
+        arguments:
+            $uploadsPath: '%env(E2E_UPLOADS)%'

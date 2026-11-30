@@ -1,0 +1,2 @@
+Playwright: 27 browser tests passed across Chromium, Firefox, and WebKit.
+Uses temporary SQLite data and simulated Stripe checkout.

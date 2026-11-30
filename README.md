@@ -75,7 +75,7 @@ The [unit tests](tests/Unit/) construct entities, services and the authenticator
 
 The [integration tests](tests/Integration/ShopTest.php) start Symfony and send HTTP requests with its test browser. Each test gets a fresh in-memory SQLite schema and fixture accounts. Tests submit real forms, follow the verification link in a captured email, and read orders back from Doctrine. The checkout test replaces Stripe’s HTTP client with a mock, inspects the line items and prices in cents, and checks the redirect, order, email and cleared cart. Upload tests use temporary files.
 
-The verified suite has **18 tests and 218 assertions** on PHP 8.4. Xdebug recorded execution in **162 of 162 measured methods** under `src/` and **662 of 681 executable statements (97.2%)**. Ten methods have paths with unexecuted statements. Migration SQL execution against MariaDB, live Stripe acceptance, and browser JavaScript are outside this measurement. Playwright coverage is planned.
+The verified suite has **18 tests and 218 assertions** on PHP 8.4. Xdebug recorded execution in **162 of 162 measured methods** under `src/` and **662 of 681 executable statements (97.2%)**. Ten methods have paths with unexecuted statements. Migration SQL execution against MariaDB and live Stripe acceptance are outside this measurement. The Playwright suite below exercises browser JavaScript separately.
 
 To inspect coverage by class and line, enable Xdebug in DDEV and generate an HTML report. Open `var/coverage/index.html` locally.
 
@@ -85,6 +85,24 @@ ddev exec env XDEBUG_MODE=coverage php bin/phpunit --coverage-html var/coverage
 ddev xdebug off
 ```
 
+### Playwright browser tests
+
+The [browser suite](e2e/) runs shopper and administrator workflows in Chromium, Firefox, and WebKit. It starts its own Symfony server on port 8791 with a temporary SQLite database, fixture accounts, catalog items, orders, and an isolated image upload directory. Each run starts with fresh data. Browser fixtures include admin, customer, and staff accounts. The Stripe checkout scenario substitutes a local payment page and exercises the shop’s redirect, confirmation, and cart clearing. Registration emails use a null mail transport.
+
+The screenshot capture test records the storefront, product detail, cart, checkout, customer dashboard, admin dashboard, admin orders, and admin product pages. The sample screenshots are in [Project Screenshots](Project%20Screenshots/). The product illustrations are generated test fixtures for these screenshots and are not the shop’s uploaded product images.
+
+From a checkout with the PHP dependencies and assets installed, run:
+
+```sh
+ddev npm ci
+ddev exec npx playwright install --with-deps
+ddev exec npx playwright test
+```
+
+To run just the shopping scenarios in Chromium, use `ddev exec npx playwright test e2e/storefront.spec.ts --project=chromium`. To refresh the sample screenshots, run `ddev exec npx playwright test e2e/sample-pictures.spec.ts --project=chromium`. Open `playwright-report/index.html` on your computer for the results. Failures include a Playwright trace.
+
+The recorded cross-browser run passed **27 tests** across Chromium, Firefox, and WebKit. The screenshot capture test also passed separately in Chromium. PHPUnit passed **18 tests with 218 assertions**. Result summaries and captured page images are in [Project Screenshots](Project%20Screenshots/).
+
 ## AI assistance
 
-I used OpenAI Codex to help clean up the repository by removing IDE files and generated caches from Git tracking. It also helped me document the shop’s features and write and run its PHPUnit tests. One checkout test revealed that purchased items could remain in the cart after an order. Codex helped trace the issue to session handling, fix it, and verify that checkout cleared the cart.
+I used OpenAI Codex to help clean up the repository by removing IDE files and generated caches from Git tracking. It also helped me document the shop’s features, write and run its PHPUnit and Playwright tests, and capture screenshots of its pages. A checkout test revealed that purchased items could remain in the cart after an order. Codex helped trace the issue to session handling, fix it, and verify that checkout cleared the cart.

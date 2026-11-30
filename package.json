@@ -1,0 +1,28 @@
+{
+  "name": "html",
+  "version": "1.0.0",
+  "description": "Felix Shop is a Symfony e-commerce portfolio project that follows an order from product search through checkout and fulfillment. Shoppers manage their carts and track purchases. Store administrators maintain the catalog, update orders, and review sales activity.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saeedking2020/felix-shop-symfony-portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/saeedking2020/felix-shop-symfony-portfolio/issues"
+  },
+  "homepage": "https://github.com/saeedking2020/felix-shop-symfony-portfolio#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "chart.js": "^4.6.2",
+    "sweetalert2": "^11.26.26"
+  }
+}
