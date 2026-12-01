@@ -106,3 +106,9 @@ The recorded cross-browser run passed **27 tests** across Chromium, Firefox, and
 ## AI assistance
 
 I used OpenAI Codex to help clean up the repository by removing IDE files and generated caches from Git tracking. It also helped me document the shop’s features, write and run its PHPUnit and Playwright tests, and capture screenshots of its pages. A checkout test revealed that purchased items could remain in the cart after an order. Codex helped trace the issue to session handling, fix it, and verify that checkout cleared the cart.
+
+## License
+Developed by: **Saeed Doozandeh**<br>
+Contact: **saeed.doozandehce91@gmail.com**<br>
+Date: **November 2026**
+
